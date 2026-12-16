@@ -1,0 +1,29 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+App-Frontend-Web/.streamlit/secrets.toml
+
+# Virtual environments
+.venv/
+.venv-windows/
+venv/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Runtime databases & vector stores
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+App-Backend/data/chroma/
+App-Backend/storage/
+App-Frontend-Web/storage/

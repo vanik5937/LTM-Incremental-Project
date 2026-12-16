@@ -1,0 +1,17 @@
+{
+  "policies": {
+    "POL-401": {
+      "holder": "Kiran Patel",
+      "status": "active",
+      "deductible": 500.0,
+      "coverage_limit": 8000.0
+    }
+  },
+  "sops": [
+    {
+      "id": "sop40",
+      "topic": "deductible",
+      "text": "The policy deductible is subtracted from the approved repair estimate."
+    }
+  ]
+}
