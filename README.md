@@ -1,7 +1,5 @@
 # KnowledgeHub — Motor Claims Resolution Assistant
 
-[![Tests](https://img.shields.io/github/actions/workflow/status/zyr-ux/LTM-Incremental-Project/tests.yml?label=Tests)](https://github.com/zyr-ux/LTM-Incremental-Project/actions/workflows/tests.yml)
-
 KnowledgeHub is an internal motor insurance claims decision-support platform for **Northstar Assurance** (synthetic data only). It combines grounded hybrid RAG over policies, SOPs, and historical claims, deterministic Python business tools, a human-in-the-loop LangGraph assessment workflow, a FastAPI backend, and a Streamlit web UI.
 
 ## Projects & Documentation
@@ -61,27 +59,3 @@ Both folders share a single root `uv` project (`knowledge_hub`). Run all command
 2. In **Chat**, ask policy or SOP questions with source-type filtering and expandable citations.
 3. In **Claim Assessment**, select a seeded claim (e.g. **`CLM-1004`**) to stream live LangGraph progress, inspect coverage/estimate cards, and submit for human review.
 4. Switch to **Claims Reviewer** and open **Reviewer Queue & Audit** to `approve`, `override` (with reason), or `request_more_information`, then inspect the append-only audit timeline.
-
----
-
-## Serve over HTTPS with Caddy
-
-Run Caddy on the **same host** as Docker Compose. Replace `example.com` with your domain, keeping the `claims` and `claims-api` subdomains and default ports (frontend `8124`, backend `8123`).
-
-### 1. Caddyfile
-
-```caddyfile
-claims.example.com {
-    reverse_proxy 127.0.0.1:8124
-}
-
-claims-api.example.com {
-    reverse_proxy 127.0.0.1:8123
-}
-```
-
-### 2. Deployment Notes
-
-1. **DNS & firewall**: Point `claims.example.com` and `claims-api.example.com` at the Caddy host with ports `80` and `443` open.
-2. **Internal routing**: Inside [`compose.yaml`](compose.yaml), `frontend` talks to `backend` server-side via `KNOWLEDGEHUB_API_URL=http://backend:8123`, so no browser CORS config is required for Streamlit.
-3. **Validate & verify**: Run `caddy validate --config Caddyfile --adapter caddyfile`, reload Caddy, and check readiness at `https://claims-api.example.com/health`.
