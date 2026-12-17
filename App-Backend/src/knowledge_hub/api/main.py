@@ -9,6 +9,10 @@ from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
+import asyncio
+import subprocess
+import sys
+
 from knowledge_hub.api.routes import (
     audit_router,
     claims_router,
@@ -27,8 +31,13 @@ logger = get_logger(__name__)
 @asynccontextmanager
 async def application_lifespan(application: FastAPI) -> AsyncIterator[None]:
     ingestion_script = BASE_DIR / "scripts" / "ingest_all.py"
-    ingestion_process = await asyncio.create_subprocess_exec(sys.executable, str(ingestion_script), "--if-empty")
-    ingestion_exit_code = await ingestion_process.wait()
+    ingestion_process = await asyncio.to_thread(
+    subprocess.run,
+    [sys.executable, str(ingestion_script), "--if-empty"],
+    capture_output=True,
+    text=True
+)
+    ingestion_exit_code = ingestion_process.returncode
     if ingestion_exit_code != 0:
         raise RuntimeError(f"Startup ingestion failed with exit code {ingestion_exit_code}")
     yield
